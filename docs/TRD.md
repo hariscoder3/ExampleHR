@@ -674,6 +674,3 @@ The service should meet the following SLOs in production:
 - **Multi-tenancy**: The current schema supports multiple employees and locations; extending to multiple organizations would require a `tenantId` dimension on all tables.
 - **Leave type dimensions**: Currently balances are per-employee per-location. Adding leave type (vacation, sick, personal) as a third dimension requires extending the unique key and all related queries.
 
----
-
-*Document prepared: April 2026 | Author: ReadyOn Engineering*

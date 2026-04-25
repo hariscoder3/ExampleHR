@@ -653,24 +653,3 @@ The service should meet the following SLOs in production:
 2. **Balance drift detected** → trigger a full `GET /hcm/balances` sweep; use batch sync endpoint with reconciled values
 3. **Optimistic-lock storm** → investigate load; consider switching hot records to pessimistic lock
 4. **API key compromise** → rotate via config; revoke old key; audit `balance_sync_logs.triggered_by` for anomalies
-
----
-
-## 12. Future Considerations
-
-### Short-Term
-- **Dead-letter queue**: Failed HCM submissions (timeouts, 5xx) should be retried via a durable queue (Bull + Redis) rather than silently rejected.
-- **Bcrypt passwords**: Replace plaintext password storage.
-- **OpenAPI/Swagger documentation**: Add `@nestjs/swagger` decorators for generated API docs.
-
-### Medium-Term
-- **Horizontal scaling**: Replace SQLite with PostgreSQL and optimistic locking with `SELECT ... FOR UPDATE SKIP LOCKED` for high-throughput approval queues.
-- **Redis distributed locks**: For environments with many concurrent approvals for the same employee.
-- **Balance reconciliation job**: A scheduled cron job that compares local APPROVED requests (with `hcm_reference_id`) against HCM records and flags discrepancies.
-- **Notifications**: Notify employees when their request status changes (email, push notification).
-
-### Long-Term
-- **Event sourcing**: Migrate `balance_sync_logs` to a full event store (EventStore DB or Kafka) for temporal queries and regulatory audit trails.
-- **Multi-tenancy**: The current schema supports multiple employees and locations; extending to multiple organizations would require a `tenantId` dimension on all tables.
-- **Leave type dimensions**: Currently balances are per-employee per-location. Adding leave type (vacation, sick, personal) as a third dimension requires extending the unique key and all related queries.
-
